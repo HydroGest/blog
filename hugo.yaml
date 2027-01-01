@@ -58,7 +58,7 @@ params:
   description: ""
   defaultTheme: auto
   disableThemeToggle: false
-  mainSections: ["post", "math"]
+  mainSections: ["post"]
   ShowReadingTime: true
   ShowShareButtons: false
   ShowPostNavLinks: true
@@ -66,7 +66,7 @@ params:
   ShowCodeCopyButtons: true
   ShowWordCount: false
   ShowRssButtonInSectionTermList: true
-  ShowAllPagesInArchive: true
+  ShowAllPagesInArchive: false
   ShowPageNaviButtons: true
   ShowToc: true
   TocOpen: true
