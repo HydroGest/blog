@@ -1,4 +1,4 @@
-baseURL: "https://blog.yurikale.top"
+baseURL: "https://blog.yurikale.me"
 title: "羽衣甘蓝的博客"
 theme: PaperMod
 enableRobotsTXT: true
@@ -55,7 +55,8 @@ markup:
 
 params:
   env: production
-  description: ""
+  description: "羽衣甘蓝_Yurikale 的个人博客，记录生活、学习、技术与随手拍。"
+  author: "羽衣甘蓝_Yurikale"
   defaultTheme: auto
   disableThemeToggle: false
   mainSections: ["post"]

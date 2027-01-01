@@ -1,3 +1,5 @@
+{{- /* KaTeX：仅在数学笔记分区、显式 math: true 或正文含 $ 公式时按需加载 */ -}}
+{{- if or (eq .Section "math") (.Param "math") (in .RawContent "$$") (gt (len (findRE `\$[^$\s]` .RawContent)) 0) -}}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
@@ -5,9 +7,12 @@
         {left: '$$', right: '$$', display: true},
         {left: '$', right: '$', display: false}
     ]})"></script>
+{{- end -}}
 
+{{- /* GLightbox：仅在随手拍 (/gallery/) 页面按需加载 */ -}}
+{{- if eq .Section "gallery" -}}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css">
-<script src="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/js/glightbox.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/js/glightbox.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     GLightbox({
@@ -18,6 +23,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 </script>
+{{- end -}}
 
 {{- /* Mermaid 图表：front matter 含 mermaid: true 时按需加载（与博客工具预览同一语法 ```mermaid） */ -}}
 {{- if .Param "mermaid" -}}
